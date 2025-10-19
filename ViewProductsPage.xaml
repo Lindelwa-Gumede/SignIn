@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiApp1.ViewProductsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="View Products">
+    <VerticalStackLayout Spacing="10" Padding="20">
+        <Label Text="Available Products"
+               FontSize="24" HorizontalOptions="Center" />
+
+        <!-- Add Button to AddProductPage -->
+        <Button Text="Add New Product"
+                Clicked="OnAddProductClicked" />
+
+        <!-- CollectionView: Displays list of products (efficient for large lists) -->
+        <CollectionView ItemsSource="{Binding Products}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackLayout Grid.Column="0">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" FontSize="14" />
+                            <Label Text="{Binding Price, StringFormat='Price: ${0:F2}'}" FontSize="16" />
+                        </StackLayout>
+                        <!-- Add to Cart Button per item -->
+                        <Button Grid.Column="1" Text="Add to Cart"
+                                CommandParameter="{Binding .}"
+                                Clicked="OnAddToCartClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- View Cart Button -->
+        <Button Text="View Cart"
+                Clicked="OnViewCartClicked"
+                HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiApp1.AddProductPage"
+                xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                Title="Add Product">
+    <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+        <Label Text="Add New Product"
+                  SemanticProperties.HeadingLevel="Level1"
+                  FontSize="32" HorizontalOptions="Center" />
+
+        <!-- Name Entry -->
+        <Entry Placeholder="Product Name"
+                  Text="{Binding Name}" />
+
+        <!-- Price Entry (use numeric keyboard) -->
+        <Entry Placeholder="Price (e.g., 19.99)"
+                  Text="{Binding Price, StringFormat='{0:F2}'}"
+                  Keyboard="Numeric" />
+
+        <!-- Description Editor (multi-line) -->
+        <Editor Placeholder="Description"
+                   Text="{Binding Description}"
+                   HeightRequest="100" />
+
+        <!-- Save Button -->
+        <Button Text="Save Product"
+                   Clicked="OnSaveClicked"
+                   HorizontalOptions="Center" />
+
+        <!-- Back to Products -->
+        <Button Text="View Products"
+                   Clicked="OnViewProductsClicked"
+                   HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage>
+   
